@@ -1,0 +1,11 @@
+.env
+.env.local
+.venv/
+__pycache__/
+db.sqlite3
+media/
+staticfiles/
+node_modules/
+.next/
+.DS_Store
+.vscode/
