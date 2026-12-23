@@ -89,30 +89,35 @@ export default function PanelKelola() {
   const [sedangTandaiId, setSedangTandaiId] = useState(null);
   const [sedangHapusId, setSedangHapusId] = useState(null);
 
+  const ambilSemuaData = useCallback(async () => {
+    if (IS_MOCK) {
+      await new Promise((r) => setTimeout(r, 200));
+      return {
+        berita: mockBeritaKelolaAwal.map((b) => ({ ...b })),
+        pesan: mockPesanAwal.map((p) => ({ ...p })),
+      };
+    }
+
+    const [dataBerita, dataPesan] = await Promise.all([
+      apiAuthFetch("/api/kelola/berita/"),
+      apiAuthFetch("/api/kelola/pesan/"),
+    ]);
+
+    return {
+      berita: Array.isArray(dataBerita) ? dataBerita : dataBerita.results || [],
+      pesan: Array.isArray(dataPesan) ? dataPesan : dataPesan.results || [],
+    };
+  }, []);
+
   const muatData = useCallback(async () => {
     setMemuat(true);
     setErrorUtama("");
     setDitolak(false);
 
     try {
-      if (IS_MOCK) {
-        await new Promise((r) => setTimeout(r, 200));
-        setBeritaList((prev) =>
-          prev.length > 0 ? prev : mockBeritaKelolaAwal.map((b) => ({ ...b }))
-        );
-        setPesanList((prev) =>
-          prev.length > 0 ? prev : mockPesanAwal.map((p) => ({ ...p }))
-        );
-        return;
-      }
-
-      const [dataBerita, dataPesan] = await Promise.all([
-        apiAuthFetch("/api/kelola/berita/"),
-        apiAuthFetch("/api/kelola/pesan/"),
-      ]);
-
-      setBeritaList(Array.isArray(dataBerita) ? dataBerita : dataBerita.results || []);
-      setPesanList(Array.isArray(dataPesan) ? dataPesan : dataPesan.results || []);
+      const { berita, pesan } = await ambilSemuaData();
+      setBeritaList((prev) => (IS_MOCK && prev.length > 0 ? prev : berita));
+      setPesanList((prev) => (IS_MOCK && prev.length > 0 ? prev : pesan));
     } catch (err) {
       if (err instanceof AuthError) {
         router.replace("/masuk?alasan=kedaluwarsa");
@@ -128,17 +133,46 @@ export default function PanelKelola() {
     } finally {
       setMemuat(false);
     }
-  }, [router]);
+  }, [router, ambilSemuaData]);
 
   useEffect(() => {
     if (sudahMasuk === false) {
       router.replace("/masuk");
       return;
     }
-    if (sudahMasuk === true) {
-      muatData();
-    }
-  }, [sudahMasuk, router, muatData]);
+    if (sudahMasuk !== true) return;
+
+    let dibatalkan = false;
+    ambilSemuaData()
+      .then(({ berita, pesan }) => {
+        if (dibatalkan) return;
+        setBeritaList((prev) => (IS_MOCK && prev.length > 0 ? prev : berita));
+        setPesanList((prev) => (IS_MOCK && prev.length > 0 ? prev : pesan));
+        setErrorUtama("");
+        setDitolak(false);
+      })
+      .catch((err) => {
+        if (dibatalkan) return;
+        if (err instanceof AuthError) {
+          router.replace("/masuk?alasan=kedaluwarsa");
+          return;
+        }
+        if (err instanceof ForbiddenError) {
+          setDitolak(true);
+          return;
+        }
+        setErrorUtama(
+          err.message || "Gagal memuat data dashboard. Silakan coba lagi."
+        );
+      })
+      .finally(() => {
+        if (!dibatalkan) setMemuat(false);
+      });
+
+    return () => {
+      dibatalkan = true;
+    };
+  }, [sudahMasuk, router, ambilSemuaData]);
 
   useEffect(() => {
     return () => {
