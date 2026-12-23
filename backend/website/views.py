@@ -18,6 +18,12 @@ from .serializers import (
     TautanSerializer,
 )
 
+from rest_framework.decorators import action
+from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
+from rest_framework.response import Response
+
+from .permissions import IsStaf
+from .serializers import KelolaBeritaSerializer, KelolaPesanSerializer
 
 class ProfilView(RetrieveAPIView):
     serializer_class = ProfilSerializer
@@ -83,3 +89,23 @@ class PesanViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
     authentication_classes = []
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "pesan"
+
+class KelolaBeritaViewSet(viewsets.ModelViewSet):
+    queryset = Berita.objects.all()  # termasuk draf
+    serializer_class = KelolaBeritaSerializer
+    permission_classes = [IsStaf]
+    parser_classes = [MultiPartParser, FormParser, JSONParser]
+
+
+class KelolaPesanViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Pesan.objects.all()
+    serializer_class = KelolaPesanSerializer
+    permission_classes = [IsStaf]
+
+    @extend_schema(request=None)
+    @action(detail=True, methods=["post"])
+    def baca(self, request, pk=None):
+        pesan = self.get_object()
+        pesan.sudah_dibaca = True
+        pesan.save(update_fields=["sudah_dibaca"])
+        return Response(self.get_serializer(pesan).data)
