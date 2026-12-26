@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IconArrowRight } from "@/components/Icons";
 import { ambil } from "@/lib/api";
 
 export const metadata = {
@@ -30,7 +31,10 @@ export default async function Layanan() {
               )}
               <h3>{l.nama}</h3>
               <p>{l.ringkasan || "Lihat detail layanan dan informasi selengkapnya."}</p>
-              <span className="card-link-hint">Lihat detail →</span>
+              <span className="card-link-hint">
+                Lihat detail
+                <IconArrowRight size={15} />
+              </span>
             </Link>
           ))}
         </div>

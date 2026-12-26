@@ -1,25 +1,46 @@
 import AuthFooterLink from "./AuthFooterLink";
+import {
+  IconClock,
+  IconExternalLink,
+  IconMail,
+  IconMapPin,
+  IconPhone,
+} from "./Icons";
 
 export default function Footer({ profil, tautan }) {
-  const kontak = [profil.telepon, profil.email].filter(Boolean).join(" · ");
-
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-col">
           <div className="footer-brand">
-            <img
-              src="/logo.svg"
-              alt="Logo Muhammadiyah"
-              width={36}
-              height={36}
-            />
+            <div className="footer-logo-badge">
+              <img src="/logo.svg" alt="Logo Muhammadiyah" width={36} height={36} />
+            </div>
             <strong>{profil.nama}</strong>
           </div>
-          {profil.alamat && <p className="footer-meta">{profil.alamat}</p>}
-          {kontak && <p className="footer-meta">{kontak}</p>}
+          {profil.alamat && (
+            <p className="footer-contact-row">
+              <IconMapPin size={15} />
+              <span>{profil.alamat}</span>
+            </p>
+          )}
+          {profil.telepon && (
+            <p className="footer-contact-row">
+              <IconPhone size={15} />
+              <span>{profil.telepon}</span>
+            </p>
+          )}
+          {profil.email && (
+            <p className="footer-contact-row">
+              <IconMail size={15} />
+              <span>{profil.email}</span>
+            </p>
+          )}
           {profil.jam_layanan && (
-            <p className="footer-meta">{profil.jam_layanan}</p>
+            <p className="footer-contact-row">
+              <IconClock size={15} />
+              <span>{profil.jam_layanan}</span>
+            </p>
           )}
         </div>
 
@@ -30,7 +51,8 @@ export default function Footer({ profil, tautan }) {
               {tautan.map((t) => (
                 <li key={t.id}>
                   <a href={t.url} target="_blank" rel="noopener noreferrer">
-                    {t.nama}
+                    <IconExternalLink size={14} />
+                    <span>{t.nama}</span>
                   </a>
                 </li>
               ))}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IconArrowLeft } from "@/components/Icons";
 import { ambil } from "@/lib/api";
 
 export async function generateMetadata({ params }) {
@@ -7,8 +8,7 @@ export async function generateMetadata({ params }) {
   return {
     title: layanan.nama,
     description:
-      layanan.ringkasan ||
-      `Detail layanan dan program ${layanan.nama}.`,
+      layanan.ringkasan || `Detail layanan dan program ${layanan.nama}.`,
   };
 }
 
@@ -56,8 +56,9 @@ export default async function DetailLayanan({ params }) {
       </article>
 
       <div className="section">
-        <Link href="/layanan" className="btn btn-outline">
-          ← Kembali ke Daftar Layanan
+        <Link href="/layanan" className="btn btn-secondary">
+          <IconArrowLeft size={16} />
+          Kembali ke Daftar Layanan
         </Link>
       </div>
     </>
