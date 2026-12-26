@@ -507,7 +507,7 @@ code {
 }
 
 .hero.has-media {
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 1.35fr 0.85fr;
 }
 
 .hero h1 {
@@ -532,11 +532,19 @@ code {
   gap: 12px;
 }
 
+.hero-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .hero-media img {
-  width: 100%;
-  max-height: 360px;
-  object-fit: cover;
-  border-radius: 12px;
+  width: auto;
+  max-width: 100%;
+  max-height: 270px;
+  object-fit: contain;
+  padding: 16px;
+  border-radius: 14px;
   border: 1px solid var(--border);
   background: var(--surface-alt);
 }
