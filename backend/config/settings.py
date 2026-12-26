@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 import os
+import secrets
 from datetime import timedelta
 import dj_database_url
 from dotenv import load_dotenv
@@ -30,6 +31,12 @@ def daftar(nama, bawaan=""):
 DEBUG = os.getenv("DEBUG", "False") == "True"
 
 SECRET_KEY = os.getenv("SECRET_KEY", "")
+if not SECRET_KEY and os.getenv("SECRET_KEY_FILE"):
+    # Dipakai Docker: kunci acak dibuat di dalam container, tidak disimpan di repo.
+    berkas_kunci = Path(os.getenv("SECRET_KEY_FILE"))
+    if not berkas_kunci.exists():
+        berkas_kunci.write_text(secrets.token_urlsafe(50))
+    SECRET_KEY = berkas_kunci.read_text().strip()
 if not SECRET_KEY:
     if not DEBUG:
         raise RuntimeError("SECRET_KEY wajib diisi.")
@@ -146,6 +153,8 @@ MAILERS = {
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+# Hanya untuk Docker (DEBUG=False tanpa object storage)
+SERVE_MEDIA = os.getenv("SERVE_MEDIA", "False") == "True"
 
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
