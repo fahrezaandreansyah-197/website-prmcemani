@@ -141,34 +141,7 @@ code {
   color: #78350f;
 }
 
-/* Top bar & Header */
-.top-bar {
-  background: var(--hijau-dalam);
-  color: #e2f3ea;
-  font-size: 0.8rem;
-  font-weight: 500;
-  border-bottom: 2px solid var(--emas);
-}
-
-.top-bar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 6px;
-  padding-bottom: 6px;
-}
-
-.top-bar-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.top-bar-item .ui-icon {
-  color: #fde047;
-}
-
+/* Header & Navigation */
 .site-header {
   position: sticky;
   top: 0;
@@ -1549,10 +1522,6 @@ a.card:hover {
 }
 
 @media (max-width: 720px) {
-  .top-bar-right {
-    display: none;
-  }
-
   .nav-toggle {
     display: flex;
   }

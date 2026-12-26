@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { IconBuilding, IconClock, IconMenu, IconPhone, IconX } from "./Icons";
+import { IconMenu, IconX } from "./Icons";
 
 const MENU = [
   ["/", "Beranda"],
@@ -14,7 +14,7 @@ const MENU = [
   ["/kontak", "Kontak"],
 ];
 
-export default function Header({ nama, organisasiInduk, jamLayanan, telepon }) {
+export default function Header({ nama }) {
   const pathname = usePathname();
   const [terbuka, setTerbuka] = useState(false);
 
@@ -25,21 +25,6 @@ export default function Header({ nama, organisasiInduk, jamLayanan, telepon }) {
 
   return (
     <header className="site-header">
-      <div className="top-bar">
-        <div className="container top-bar-inner">
-          <span className="top-bar-item">
-            <IconBuilding size={13} />
-            <span>{organisasiInduk || "Pimpinan Ranting Muhammadiyah"}</span>
-          </span>
-          {(jamLayanan || telepon) && (
-            <span className="top-bar-item top-bar-right">
-              {jamLayanan ? <IconClock size={13} /> : <IconPhone size={13} />}
-              <span>{jamLayanan || telepon}</span>
-            </span>
-          )}
-        </div>
-      </div>
-
       <div className="container header-inner">
         <Link href="/" className="brand" onClick={() => setTerbuka(false)}>
           <img

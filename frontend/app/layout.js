@@ -46,12 +46,7 @@ export default async function RootLayout({ children }) {
               </div>
             </div>
           )}
-          <Header
-            nama={profil.nama_singkat || profil.nama}
-            organisasiInduk={profil.organisasi_induk}
-            jamLayanan={profil.jam_layanan}
-            telepon={profil.telepon}
-          />
+          <Header nama={profil.nama_singkat || profil.nama} />
           <main className="site-main">
             <div className="container">{children}</div>
           </main>
