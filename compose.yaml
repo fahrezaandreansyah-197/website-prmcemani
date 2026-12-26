@@ -1,0 +1,59 @@
+# Menjalankan website lengkap di laptop: docker compose up --build
+name: prm-cemani
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: prm
+      POSTGRES_DB: prm
+      # Khusus Docker di laptop: port database tidak dibuka ke luar,
+      # jadi tidak perlu menyimpan password di repo.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prm -d prm"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false # hasil clone bersih belum punya .env
+    environment:
+      DEBUG: "False"
+      SECRET_KEY_FILE: /tmp/secret_key
+      DATABASE_URL: postgres://prm@db:5432/prm
+      ALLOWED_HOSTS: localhost,127.0.0.1,api
+      CSRF_TRUSTED_ORIGINS: http://localhost:8000
+      CORS_ALLOWED_ORIGINS: http://localhost:3000
+      SERVE_MEDIA: "True"
+      # Dikosongkan agar gambar disimpan di volume, bukan di bucket produksi
+      AWS_STORAGE_BUCKET_NAME: ""
+    command: sh -c "python manage.py migrate --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:8000"
+    volumes:
+      - media:/app/media
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000 # dipakai browser
+    environment:
+      API_INTERNAL_URL: http://api:8000 # dipakai server Next.js
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  dbdata:
+  media:
