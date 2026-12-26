@@ -1,24 +1,31 @@
 :root {
-  /* Brand accent — Muhammadiyah green used deliberately as focused accent */
-  --hijau: #0b6b3a;
-  --hijau-gelap: #07532c;
+  /* Brand palette — Khas Muhammadiyah Resmi */
+  --hijau: #006837;
+  --hijau-gelap: #00522b;
+  --hijau-dalam: #053b24;
   --hijau-muda: #eaf6ef;
   --hijau-border: #b7e1c8;
 
-  /* Neutral dominant palette — crisp separation between canvas, cards, and text */
-  --bg: #f1f5f9;
-  --surface: #ffffff;
-  --surface-alt: #f8fafc;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  /* Sun gold accent */
+  --emas: #d4a017;
+  --emas-cerah: #eab308;
+  --emas-hover: #facc15;
+  --emas-teks: #1a1607;
 
-  --heading: #0f172a;
-  --teks: #334155;
+  /* Clean natural neutrals */
+  --bg: #f5f7f6;
+  --surface: #ffffff;
+  --surface-alt: #f8faf9;
+  --border: #dfe6e2;
+  --border-strong: #c8d4ce;
+
+  --heading: #111827;
+  --teks: #374151;
   --teks-muted: #64748b;
 
-  /* Footer dark slate */
-  --footer-bg: #0f172a;
-  --footer-bottom: #020617;
+  /* Footer deep Muhammadiyah green */
+  --footer-bg: #053b24;
+  --footer-bottom: #032617;
 
   /* Semantic status colors */
   --success: #047857;
@@ -134,15 +141,41 @@ code {
   color: #78350f;
 }
 
-/* Header & Navigation */
+/* Top bar & Header */
+.top-bar {
+  background: var(--hijau-dalam);
+  color: #e2f3ea;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-bottom: 2px solid var(--emas);
+}
+
+.top-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.top-bar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.top-bar-item .ui-icon {
+  color: #fde047;
+}
+
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
   background: #ffffff;
-  border-top: 3px solid var(--hijau);
   border-bottom: 1px solid var(--border);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 2px 6px rgba(5, 59, 36, 0.06);
 }
 
 .header-inner {
@@ -241,11 +274,11 @@ code {
   background: var(--bg);
 }
 
-/* Footer — Dark Neutral Slate so green logo & links pop cleanly */
+/* Footer — Deep Muhammadiyah green with gold border & white logo badge */
 .site-footer {
   background: var(--footer-bg);
-  color: #cbd5e1;
-  border-top: 3px solid var(--hijau);
+  color: #d6ebe0;
+  border-top: 4px solid var(--emas);
   margin-top: auto;
 }
 
@@ -289,14 +322,14 @@ code {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #f8fafc;
+  color: #fde047;
   margin: 0 0 14px;
 }
 
 .footer-meta {
   margin: 6px 0;
   font-size: 0.9rem;
-  color: #cbd5e1;
+  color: #d6ebe0;
 }
 
 .footer-contact-row {
@@ -305,13 +338,13 @@ code {
   gap: 9px;
   margin: 8px 0;
   font-size: 0.9rem;
-  color: #cbd5e1;
+  color: #d6ebe0;
   line-height: 1.5;
 }
 
 .footer-contact-row .ui-icon {
   margin-top: 3px;
-  color: #6ee7b7;
+  color: #fde047;
 }
 
 .footer-links {
@@ -328,18 +361,18 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #e2e8f0;
+  color: #eef8f2;
   font-size: 0.92rem;
   transition: color 0.15s ease;
 }
 
 .footer-links a:hover {
-  color: #6ee7b7;
+  color: #fde047;
   text-decoration: none;
 }
 
 .footer-links a .ui-icon {
-  color: #94a3b8;
+  color: #fde047;
 }
 
 .footer-auth-wrap {
@@ -351,24 +384,24 @@ code {
   align-items: center;
   gap: 8px;
   padding: 8px 15px;
-  border: 1px solid #334155;
-  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-sm);
-  color: #f8fafc;
+  color: #ffffff;
   font-size: 0.88rem;
   font-weight: 500;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .footer-auth-link:hover {
-  background: #334155;
-  border-color: #64748b;
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--emas-cerah);
   text-decoration: none;
 }
 
 .footer-bottom {
   background: var(--footer-bottom);
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 18px 0;
 }
 
@@ -377,7 +410,7 @@ code {
   flex-direction: column;
   gap: 4px;
   font-size: 0.82rem;
-  color: #94a3b8;
+  color: #b7d7c6;
 }
 
 .footer-legal p {
@@ -469,6 +502,12 @@ code {
   margin-bottom: 14px;
 }
 
+.eyebrow-hero {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(234, 179, 8, 0.55);
+  color: #fef08a;
+}
+
 .eyebrow-neutral {
   background: var(--surface-alt);
   border-color: var(--border-strong);
@@ -491,19 +530,19 @@ code {
   font-weight: 500;
 }
 
-/* Hero — Clean Light Card */
+/* Hero — Khas Muhammadiyah gradient with gold accent & floating white media card */
 .hero {
-  background: var(--surface);
-  color: var(--heading);
-  border: 1px solid var(--border);
-  border-left: 5px solid var(--hijau);
+  background: linear-gradient(135deg, #043922 0%, #006837 60%, #0a7b45 100%);
+  color: #ffffff;
+  border: none;
+  border-bottom: 4px solid var(--emas);
   border-radius: 16px;
-  padding: 40px 38px;
+  padding: 42px 38px;
   display: grid;
   grid-template-columns: 1fr;
   gap: 32px;
   align-items: center;
-  box-shadow: var(--shadow);
+  box-shadow: 0 12px 28px rgba(4, 57, 34, 0.18);
 }
 
 .hero.has-media {
@@ -514,14 +553,14 @@ code {
   margin: 0 0 12px;
   font-size: clamp(1.85rem, 3.6vw, 2.65rem);
   line-height: 1.18;
-  color: var(--heading);
+  color: #ffffff;
   letter-spacing: -0.025em;
 }
 
 .hero-tagline {
   margin: 0 0 26px;
   font-size: 1.06rem;
-  color: var(--teks-muted);
+  color: #e2f3ea;
   max-width: 58ch;
   line-height: 1.65;
 }
@@ -538,15 +577,26 @@ code {
   justify-content: center;
 }
 
-.hero-media img {
+.hero-media-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.hero-media-card img {
   width: auto;
   max-width: 100%;
-  max-height: 270px;
+  max-height: 240px;
   object-fit: contain;
-  padding: 16px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: var(--surface-alt);
+  border: none;
+  padding: 0;
+  background: transparent;
+  border-radius: 8px;
 }
 
 /* Buttons */
@@ -584,6 +634,28 @@ code {
 
 .btn-primary:hover:not(:disabled) {
   background: var(--hijau-gelap);
+}
+
+.btn-gold {
+  background: var(--emas-cerah);
+  color: var(--emas-teks);
+  border-color: var(--emas-cerah);
+}
+
+.btn-gold:hover:not(:disabled) {
+  background: var(--emas-hover);
+  border-color: var(--emas-hover);
+}
+
+.btn-hero-outline {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.btn-hero-outline:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
 }
 
 .btn-secondary {
@@ -634,7 +706,7 @@ code {
 .stat-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--hijau);
+  border-top: 3px solid var(--emas);
   border-radius: var(--radius);
   padding: 22px 20px;
   text-align: center;
@@ -1477,6 +1549,10 @@ a.card:hover {
 }
 
 @media (max-width: 720px) {
+  .top-bar-right {
+    display: none;
+  }
+
   .nav-toggle {
     display: flex;
   }

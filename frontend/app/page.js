@@ -47,7 +47,7 @@ export default async function Beranda() {
       <section className={`hero${profil.gambar_hero ? " has-media" : ""}`}>
         <div>
           {profil.organisasi_induk && (
-            <span className="eyebrow">
+            <span className="eyebrow eyebrow-hero">
               <IconBuilding size={14} />
               {profil.organisasi_induk}
             </span>
@@ -55,18 +55,20 @@ export default async function Beranda() {
           <h1>{profil.nama}</h1>
           {profil.tagline && <p className="hero-tagline">{profil.tagline}</p>}
           <div className="hero-actions">
-            <Link href="/profil" className="btn btn-primary">
+            <Link href="/profil" className="btn btn-gold">
               Lihat Profil
               <IconArrowRight size={16} />
             </Link>
-            <Link href="/layanan" className="btn btn-secondary">
+            <Link href="/layanan" className="btn btn-hero-outline">
               Program &amp; Layanan
             </Link>
           </div>
         </div>
         {profil.gambar_hero && (
           <div className="hero-media">
-            <img src={profil.gambar_hero} alt={profil.nama} />
+            <div className="hero-media-card">
+              <img src={profil.gambar_hero} alt={profil.nama} />
+            </div>
           </div>
         )}
       </section>
