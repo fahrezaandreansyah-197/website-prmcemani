@@ -15,7 +15,7 @@
     linear-gradient(135deg, var(--hijau-gelap, #074d29), var(--hijau, #0b6b3a));
   border-bottom: 6px solid var(--emas, #c89b3c);
   /* muncul sedikit terlambat agar tidak berkedip saat memuat cepat */
-  animation: muncul 0.2s 0.25s both;
+  animation: muncul 0.3s 1.5s both;
 }
 
 /* Kartu logo, dengan gelombang lembut di sekelilingnya */
