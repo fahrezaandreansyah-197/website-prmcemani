@@ -126,3 +126,90 @@
     flex: 1 1 220px;
   }
 }
+
+/* Penggabung garis: --n adalah jumlah kartu di tingkat atasnya */
+.gabung {
+  position: relative;
+  width: calc(min(100%, var(--n) * 280px) * (var(--n) - 1) / var(--n) + 2px);
+  height: 24px;
+  margin: 0 auto;
+  border: 2px solid var(--hijau);
+  border-top: 0;
+}
+
+.ganjil::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+  border-left: 2px solid var(--hijau);
+}
+
+/* Penasehat di samping Ketua, garis putus-putus */
+.penasehat {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 24px);
+  width: 250px;
+  padding: 14px 16px;
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+.penasehat::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 36px;
+  border-top: 2px dashed var(--hijau);
+}
+
+.penasehat h3 {
+  font-size: 1rem;
+}
+
+.penasehat ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+/* Layar sempit: Penasehat pindah ke atas Ketua */
+@media (max-width: 900px) {
+  .tingkat > li.puncak {
+    flex-direction: column;
+  }
+
+  .penasehat {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    margin-bottom: 20px;
+    transform: none;
+  }
+
+  .penasehat::before {
+    top: 100%;
+    right: auto;
+    left: calc(50% - 1px);
+    width: 0;
+    height: 20px;
+    border-top: 0;
+    border-left: 2px dashed var(--hijau);
+  }
+
+  .orang {
+    flex: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .gabung {
+    display: none;
+  }
+}

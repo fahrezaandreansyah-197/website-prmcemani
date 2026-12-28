@@ -32,9 +32,10 @@ function Kartu({ orang }) {
 }
 
 // Tingkat bagan: Ketua, Wakil Ketua, Sekretaris, Bendahara.
-// Jabatan lain (Penasehat, Majelis, dst.) dikelompokkan di bawahnya.
+// Penasehat tampil di samping Ketua, jabatan lain dikelompokkan di bawah.
 function kelompokkan(pengurus) {
   const tingkat = [[], [], [], []];
+  const penasehat = [];
   const lain = new Map();
 
   for (const orang of pengurus) {
@@ -49,36 +50,68 @@ function kelompokkan(pengurus) {
       tingkat[3].push(orang);
     } else if (!bukanInti && /^ketua(\s|$)/i.test(j)) {
       tingkat[0].push(orang);
+    } else if (/penas[ei]hat/i.test(j)) {
+      penasehat.push(orang);
     } else {
       let grup = "Pengurus Lainnya";
-      if (/penas[ei]hat/i.test(j)) grup = "Penasehat";
-      else if (/majelis/i.test(j)) grup = "Majelis";
+      if (/majelis/i.test(j)) grup = "Majelis";
 
       if (!lain.has(grup)) lain.set(grup, []);
       lain.get(grup).push(orang);
     }
   }
 
+  // Tanpa Ketua, Penasehat ditampilkan sebagai kelompok biasa
+  const adaKetua = tingkat[0].length > 0;
+  if (!adaKetua && penasehat.length > 0) lain.set("Penasehat", penasehat);
+
   return {
     tingkat: tingkat.filter((baris) => baris.length > 0),
+    penasehat: adaKetua ? penasehat : [],
     lain,
   };
 }
 
 export default function BaganPengurus({ pengurus }) {
-  const { tingkat, lain } = kelompokkan(pengurus);
+  const { tingkat, penasehat, lain } = kelompokkan(pengurus);
 
   return (
     <div className={gaya.bagan}>
-      {tingkat.map((baris, idx) => (
-        <ul key={idx} className={gaya.tingkat}>
-          {baris.map((orang) => (
-            <li key={orang.id}>
-              <Kartu orang={orang} />
-            </li>
-          ))}
-        </ul>
-      ))}
+      {tingkat.map((baris, idx) => {
+        const atas = tingkat[idx - 1]?.length || 0;
+        return (
+          <Fragment key={idx}>
+            {/* garis dari beberapa kartu di atas disatukan dulu */}
+            {atas > 1 && (
+              <div
+                className={`${gaya.gabung} ${atas % 2 ? gaya.ganjil : ""}`}
+                style={{ "--n": atas }}
+                aria-hidden="true"
+              />
+            )}
+            <ul className={gaya.tingkat}>
+              {baris.map((orang, i) => {
+                const samping = idx === 0 && i === 0 && penasehat.length > 0;
+                return (
+                  <li key={orang.id} className={samping ? gaya.puncak : ""}>
+                    {samping && (
+                      <aside className={`card ${gaya.penasehat}`}>
+                        <h3>Penasehat</h3>
+                        <ul>
+                          {penasehat.map((p) => (
+                            <li key={p.id}>{p.nama}</li>
+                          ))}
+                        </ul>
+                      </aside>
+                    )}
+                    <Kartu orang={orang} />
+                  </li>
+                );
+              })}
+            </ul>
+          </Fragment>
+        );
+      })}
 
       {Array.from(lain.entries()).map(([grup, daftar]) => (
         <Fragment key={grup}>
