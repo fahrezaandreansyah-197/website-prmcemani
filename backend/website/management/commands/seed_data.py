@@ -29,7 +29,6 @@ PROFIL = {
 PERIODE = "2022–2027"
 
 SUSUNAN = [
-    ("Pelindung", ["Kepala Desa Cemani"]),
     ("Penasehat", ["H. M. Muh. Djufri", "H. Ahmad Djazim Djuairi", "Murjanto"]),
     ("Ketua", ["H. Jamil Kasiman, S.E., M.Si."]),
     ("Wakil Ketua 1", ["H. Kateni, S.Ag."]),
