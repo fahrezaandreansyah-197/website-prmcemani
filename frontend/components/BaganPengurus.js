@@ -12,7 +12,7 @@ function getInisial(nama) {
     .join("");
 }
 
-function Kartu({ orang }) {
+function Kartu({ orang, jabatan = orang.jabatan }) {
   return (
     <article className={`card pengurus-card ${gaya.orang}`}>
       {orang.foto ? (
@@ -23,7 +23,7 @@ function Kartu({ orang }) {
         </div>
       )}
       <h3>{orang.nama}</h3>
-      <p className="pengurus-jabatan">{orang.jabatan}</p>
+      <p className="pengurus-jabatan">{jabatan}</p>
       {orang.periode && (
         <p className="pengurus-periode">Periode {orang.periode}</p>
       )}
@@ -32,10 +32,11 @@ function Kartu({ orang }) {
 }
 
 // Tingkat bagan: Ketua, Wakil Ketua, Sekretaris, Bendahara.
-// Penasehat tampil di samping Ketua, jabatan lain dikelompokkan di bawah.
+// Penasehat tampil di samping Ketua, tiap majelis punya cabang sendiri.
 function kelompokkan(pengurus) {
   const tingkat = [[], [], [], []];
   const penasehat = [];
+  const majelis = new Map();
   const lain = new Map();
 
   for (const orang of pengurus) {
@@ -52,10 +53,14 @@ function kelompokkan(pengurus) {
       tingkat[0].push(orang);
     } else if (/penas[ei]hat/i.test(j)) {
       penasehat.push(orang);
+    } else if (/majelis/i.test(j)) {
+      // "Ketua Majelis X" dan "Anggota Majelis X" masuk cabang "Majelis X"
+      const nama = j.replace(/^(ketua|anggota)\s+/i, "");
+      if (!majelis.has(nama)) majelis.set(nama, { ketua: [], anggota: [] });
+      const peran = /^ketua\s/i.test(j) ? "ketua" : "anggota";
+      majelis.get(nama)[peran].push(orang);
     } else {
-      let grup = "Pengurus Lainnya";
-      if (/majelis/i.test(j)) grup = "Majelis";
-
+      const grup = "Pengurus Lainnya";
       if (!lain.has(grup)) lain.set(grup, []);
       lain.get(grup).push(orang);
     }
@@ -68,12 +73,13 @@ function kelompokkan(pengurus) {
   return {
     tingkat: tingkat.filter((baris) => baris.length > 0),
     penasehat: adaKetua ? penasehat : [],
+    majelis,
     lain,
   };
 }
 
 export default function BaganPengurus({ pengurus }) {
-  const { tingkat, penasehat, lain } = kelompokkan(pengurus);
+  const { tingkat, penasehat, majelis, lain } = kelompokkan(pengurus);
 
   return (
     <div className={gaya.bagan}>
@@ -112,6 +118,31 @@ export default function BaganPengurus({ pengurus }) {
           </Fragment>
         );
       })}
+
+      {majelis.size > 0 && (
+        <>
+          <h3 className={gaya.judulLain}>Majelis</h3>
+          {Array.from(majelis.entries()).map(([nama, isi]) => (
+            <div key={nama} className={gaya.cabang}>
+              <h4>{nama}</h4>
+              {[
+                ["Ketua", isi.ketua],
+                ["Anggota", isi.anggota],
+              ]
+                .filter(([, daftar]) => daftar.length > 0)
+                .map(([peran, daftar]) => (
+                  <ul key={peran} className={gaya.tingkat}>
+                    {daftar.map((orang) => (
+                      <li key={orang.id}>
+                        <Kartu orang={orang} jabatan={peran} />
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+            </div>
+          ))}
+        </>
+      )}
 
       {Array.from(lain.entries()).map(([grup, daftar]) => (
         <Fragment key={grup}>

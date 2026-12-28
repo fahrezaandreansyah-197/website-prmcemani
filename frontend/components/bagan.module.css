@@ -213,3 +213,21 @@
     display: none;
   }
 }
+
+/* Tiap majelis: ketua di atas, anggota bercabang di bawahnya */
+.cabang {
+  margin-top: 32px;
+}
+
+.cabang h4 {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  text-align: center;
+  color: var(--hijau);
+}
+
+@media (max-width: 720px) {
+  .cabang .tingkat ~ .tingkat > li {
+    flex: 0 1 calc(50% - 6px);
+  }
+}
