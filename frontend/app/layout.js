@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import LayarMemuat from "@/components/LayarMemuat";
 import { IS_MOCK, ambil } from "@/lib/api";
 import "./globals.css";
 
@@ -54,7 +55,9 @@ export default function RootLayout({ children }) {
             <HeaderData />
           </Suspense>
           <main className="site-main">
-            <div className="container">{children}</div>
+            <div className="container">
+              <Suspense fallback={<LayarMemuat />}>{children}</Suspense>
+            </div>
           </main>
           <Suspense fallback={<Footer profil={PROFIL_BAWAAN} tautan={[]} />}>
             <FooterData />
