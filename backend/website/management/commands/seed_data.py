@@ -1,7 +1,7 @@
-"""Mengisi data website. Jalankan: uv run python manage.py seed_data --contoh
+"""Mengisi data website. Jalankan: uv run python manage.py seed_data
 
-PENTING: isi di bawah masih CONTOH. Sebelum dipakai di website online, ganti
-dengan data asli (catat sumbernya di README), lalu ubah DATA_ASLI menjadi True.
+Sumber susunan pengurus: SK Pimpinan Cabang Muhammadiyah Grogol
+Nomor 016/KEP/III.0/D/2023, ditetapkan 24 November 2023.
 """
 from datetime import datetime
 from pathlib import Path
@@ -12,7 +12,7 @@ from django.db import connection, transaction
 
 from website.models import Agenda, Berita, Layanan, Pengurus, Profil, Tautan
 
-DATA_ASLI = False
+DATA_ASLI = True
 
 # Simpan file gambar di folder "seed_gambar" di samping file ini,
 # lalu tulis nama filenya pada kunci "gambar" (boleh dikosongkan).
@@ -22,43 +22,56 @@ PROFIL = {
     "nama": "Pimpinan Ranting Muhammadiyah Cemani",
     "nama_singkat": "PRM Cemani",
     "jenis": "prm",
-    "organisasi_induk": "PCM Grogol",  # pastikan ke pengurus
-    "tagline": "[CONTOH] Mencerahkan dan melayani warga Cemani.",
-    "tentang": "[CONTOH] Gambaran singkat tentang ranting.",
-    "sejarah": "[CONTOH] Sejarah singkat ranting.",
-    "visi": "[CONTOH] Visi ranting.",
-    "misi": "[CONTOH] Misi pertama\n[CONTOH] Misi kedua",
-    "alamat": "",  # alamat sekretariat resmi
+    "organisasi_induk": "PCM Grogol",
     "gambar": "",
 }
 
+PERIODE = "2022–2027"
+
+SUSUNAN = [
+    ("Pelindung", ["Kepala Desa Cemani"]),
+    ("Penasehat", ["H. M. Muh. Djufri", "H. Ahmad Djazim Djuairi", "Murjanto"]),
+    ("Ketua", ["H. Jamil Kasiman, S.E., M.Si."]),
+    ("Wakil Ketua 1", ["H. Kateni, S.Ag."]),
+    ("Wakil Ketua 2", ["Sigid Basuki, S.T."]),
+    ("Sekretaris", ["DR. Suranto, M.Pd."]),
+    ("Wakil Sekretaris 1", ["Dudi Budi Astoko, M.Pd."]),
+    ("Wakil Sekretaris 2", ["Riyadi, A.Md."]),
+    ("Bendahara", ["H. Mulyono, S.E."]),
+    ("Wakil Bendahara", ["H. Mulyadi"]),
+    ("Majelis Tarjih & Tabligh", [
+        "Ustadz Busroni, S.Ag.", "H. Abdullah Muhammad Husein",
+        "Hawin Murtadlo, S.Ag.", "H. Maryoto",
+    ]),
+    ("Majelis Kader dan Pemberdayaan Ranting", [
+        "Twedi Andrianto, S.S.", "H. Muhamad Abduh Fahmi",
+        "H. Wawan Arif Andriyanto, S.E., M.M.", "Supriyono",
+    ]),
+    ("Majelis Waqaf dan ZIS", [
+        "H. Ahmad Basri Setianto, S.Si., M.Pd.", "H. Suraji, S.P., S.H., M.M.",
+        "Drs. H. Zaenal Abidin, M.Hum.", "Aris Tri Wibowo, S.T.",
+        "Sukiman H. P.", "Sri Purwanto, S.Psi.",
+    ]),
+    ("Majelis Ekonomi dan Kewirausahaan", [
+        "Drs. H. Affandi Musthofa", "H. Muhammad Soni", "Kamto",
+        "H. Muh. Idris", "Bangun Mulya Wijaya",
+    ]),
+    ("Majelis Pendidikan", [
+        "Drs. H. Priyono, M.Pd.", "Drs. Joko Sutarso, S.E., M.Si.", "Drs. Sudjo",
+    ]),
+]
+
 PENGURUS = [
-    {"nama": "[CONTOH] Nama Ketua", "jabatan": "Ketua", "urutan": 1, "gambar": ""},
-    {"nama": "[CONTOH] Nama Sekretaris", "jabatan": "Sekretaris", "urutan": 2, "gambar": ""},
+    {"nama": nama, "jabatan": jabatan, "periode": PERIODE, "urutan": urutan, "gambar": ""}
+    for urutan, (jabatan, nama) in enumerate(
+        ((j, n) for j, daftar in SUSUNAN for n in daftar), start=1
+    )
 ]
 
-LAYANAN = [
-    {"nama": "[CONTOH] Pengajian Rutin", "ringkasan": "Kajian keislaman berkala untuk warga.",
-     "deskripsi": "Isi penjelasan kegiatan.", "urutan": 1, "gambar": ""},
-    {"nama": "[CONTOH] Santunan Sosial", "ringkasan": "Bantuan bagi warga yang membutuhkan.",
-     "deskripsi": "Isi penjelasan kegiatan.", "urutan": 2, "gambar": ""},
-    {"nama": "[CONTOH] Pembinaan Remaja", "ringkasan": "Kegiatan positif untuk generasi muda.",
-     "deskripsi": "Isi penjelasan kegiatan.", "urutan": 3, "gambar": ""},
-]
-
-BERITA = [
-    {"judul": "[CONTOH] Pengajian rutin warga", "ringkasan": "Ringkasan singkat berita.",
-     "isi": "Isi berita.", "tanggal_terbit": "2026-12-20T08:00:00+07:00", "gambar": ""},
-    {"judul": "[CONTOH] Santunan untuk warga", "ringkasan": "Ringkasan singkat berita.",
-     "isi": "Isi berita.", "tanggal_terbit": "2026-12-13T08:00:00+07:00", "gambar": ""},
-]
-
-AGENDA = [
-    {"nama_kegiatan": "[CONTOH] Pengajian bulanan", "waktu_mulai": "2027-01-10T08:00:00+07:00",
-     "tempat": "[CONTOH] Tempat kegiatan"},
-    {"nama_kegiatan": "[CONTOH] Musyawarah pengurus", "waktu_mulai": "2027-02-07T19:30:00+07:00",
-     "tempat": "[CONTOH] Tempat kegiatan"},
-]
+# Belum ada data resmi. Isi kalau sudah ada, jangan dikarang.
+LAYANAN = []
+BERITA = []
+AGENDA = []
 
 TAUTAN = [
     {"nama": "PP Muhammadiyah", "url": "https://muhammadiyah.or.id", "urutan": 1},
