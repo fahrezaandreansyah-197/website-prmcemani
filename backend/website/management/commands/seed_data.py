@@ -38,26 +38,27 @@ SUSUNAN = [
     ("Wakil Sekretaris 2", ["Riyadi, A.Md."]),
     ("Bendahara", ["H. Mulyono, S.E."]),
     ("Wakil Bendahara", ["H. Mulyadi"]),
-    ("Majelis Tarjih & Tabligh", [
-        "Ustadz Busroni, S.Ag.", "H. Abdullah Muhammad Husein",
-        "Hawin Murtadlo, S.Ag.", "H. Maryoto",
+    # Nama pertama tiap majelis di SK adalah ketua, sisanya anggota
+    ("Ketua Majelis Tarjih & Tabligh", ["Ustadz Busroni, S.Ag."]),
+    ("Anggota Majelis Tarjih & Tabligh", [
+        "H. Abdullah Muhammad Husein", "Hawin Murtadlo, S.Ag.", "H. Maryoto",
     ]),
-    ("Majelis Kader dan Pemberdayaan Ranting", [
-        "Twedi Andrianto, S.S.", "H. Muhamad Abduh Fahmi",
-        "H. Wawan Arif Andriyanto, S.E., M.M.", "Supriyono",
+    ("Ketua Majelis Kader dan Pemberdayaan Ranting", ["Twedi Andrianto, S.S."]),
+    ("Anggota Majelis Kader dan Pemberdayaan Ranting", [
+        "H. Muhamad Abduh Fahmi", "H. Wawan Arif Andriyanto, S.E., M.M.",
+        "Supriyono", "H. Ahmad Basri Setianto, S.Si., M.Pd.",
     ]),
-    ("Majelis Waqaf dan ZIS", [
-        "H. Ahmad Basri Setianto, S.Si., M.Pd.", "H. Suraji, S.P., S.H., M.M.",
+    ("Ketua Majelis Waqaf dan ZIS", ["H. Suraji, S.P., S.H., M.M."]),
+    ("Anggota Majelis Waqaf dan ZIS", [
         "Drs. H. Zaenal Abidin, M.Hum.", "Aris Tri Wibowo, S.T.",
         "Sukiman H. P.", "Sri Purwanto, S.Psi.",
     ]),
-    ("Majelis Ekonomi dan Kewirausahaan", [
-        "Drs. H. Affandi Musthofa", "H. Muhammad Soni", "Kamto",
-        "H. Muh. Idris", "Bangun Mulya Wijaya",
+    ("Ketua Majelis Ekonomi dan Kewirausahaan", ["Drs. H. Affandi Musthofa"]),
+    ("Anggota Majelis Ekonomi dan Kewirausahaan", [
+        "H. Muhammad Soni", "Kamto", "H. Muh. Idris", "Bangun Mulya Wijaya",
     ]),
-    ("Majelis Pendidikan", [
-        "Drs. H. Priyono, M.Pd.", "Drs. Joko Sutarso, S.E., M.Si.", "Drs. Sudjo",
-    ]),
+    ("Ketua Majelis Pendidikan", ["Drs. H. Priyono, M.Pd."]),
+    ("Anggota Majelis Pendidikan", ["Drs. Joko Sutarso, S.E., M.Si.", "Drs. Sudjo"]),
 ]
 
 PENGURUS = [
