@@ -1,0 +1,128 @@
+.bagan {
+  padding: 4px 0 12px;
+}
+
+.tingkat {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tingkat > li {
+  position: relative;
+  display: flex;
+  flex: 0 1 280px;
+  min-width: 0;
+  padding: 0 12px;
+}
+
+.orang {
+  width: 100%;
+  padding: 16px 12px;
+  overflow-wrap: anywhere;
+}
+
+.orang :global(.pengurus-avatar) {
+  width: 68px;
+  height: 68px;
+  margin-bottom: 8px;
+  font-size: 1.15rem;
+}
+
+.orang h3 {
+  font-size: 1rem;
+}
+
+/* Garis penghubung antar tingkat */
+.tingkat ~ .tingkat {
+  position: relative;
+  margin-top: 24px;
+  padding-top: 24px;
+}
+
+.tingkat ~ .tingkat::before,
+.tingkat ~ .tingkat > li::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: calc(50% - 1px);
+  height: 24px;
+  border-left: 2px solid var(--hijau);
+}
+
+.tingkat ~ .tingkat > li::after {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: 0;
+  right: 0;
+  border-top: 2px solid var(--hijau);
+}
+
+.tingkat ~ .tingkat > li:first-child::after {
+  left: calc(50% - 1px);
+}
+
+.tingkat ~ .tingkat > li:last-child::after {
+  right: calc(50% - 1px);
+}
+
+.tingkat ~ .tingkat > li:only-child::after {
+  display: none;
+}
+
+.judulLain {
+  margin: 32px 0 14px;
+  font-size: 1.05rem;
+  color: var(--heading);
+  text-align: center;
+}
+
+.lain {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lain > li {
+  display: flex;
+  flex: 0 1 250px;
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .tingkat {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .tingkat > li {
+    flex: 1 1 220px;
+    padding: 0;
+  }
+
+  .tingkat ~ .tingkat {
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+
+  .tingkat ~ .tingkat::before {
+    top: -16px;
+    height: 16px;
+  }
+
+  .tingkat ~ .tingkat > li::before,
+  .tingkat ~ .tingkat > li::after {
+    display: none;
+  }
+
+  .lain > li {
+    flex: 1 1 220px;
+  }
+}

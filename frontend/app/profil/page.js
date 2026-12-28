@@ -1,3 +1,4 @@
+import BaganPengurus from "@/components/BaganPengurus";
 import { IconBuilding } from "@/components/Icons";
 import { ambil } from "@/lib/api";
 
@@ -12,16 +13,6 @@ function pisahParagraf(teks) {
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
-}
-
-function getInisial(nama) {
-  return (nama || "?")
-    .replace(/\[CONTOH\]\s*/i, "")
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((kata) => kata[0]?.toUpperCase() || "")
-    .join("");
 }
 
 export default async function Profil() {
@@ -90,28 +81,7 @@ export default async function Profil() {
         </div>
 
         {pengurus.length > 0 ? (
-          <div className="grid grid-4">
-            {pengurus.map((p) => (
-              <article className="card pengurus-card" key={p.id}>
-                {p.foto ? (
-                  <img
-                    src={p.foto}
-                    alt={p.nama}
-                    className="pengurus-avatar"
-                  />
-                ) : (
-                  <div className="pengurus-avatar" aria-hidden="true">
-                    {getInisial(p.nama)}
-                  </div>
-                )}
-                <h3>{p.nama}</h3>
-                <p className="pengurus-jabatan">{p.jabatan}</p>
-                {p.periode && (
-                  <p className="pengurus-periode">Periode {p.periode}</p>
-                )}
-              </article>
-            ))}
-          </div>
+          <BaganPengurus pengurus={pengurus} />
         ) : (
           <div className="state-box">
             <p>Data susunan pengurus belum tersedia.</p>
