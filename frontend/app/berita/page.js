@@ -1,4 +1,11 @@
 import Link from "next/link";
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconCalendar,
+  IconSearch,
+  IconX,
+} from "@/components/Icons";
 import { ambil, formatTanggal } from "@/lib/api";
 
 const PAGE_SIZE = 6;
@@ -50,10 +57,12 @@ export default async function Berita({ searchParams }) {
           aria-label="Cari berita"
         />
         <button type="submit" className="btn btn-primary">
+          <IconSearch size={16} />
           Cari
         </button>
         {q && (
-          <Link href="/berita" className="btn btn-outline">
+          <Link href="/berita" className="btn btn-secondary">
+            <IconX size={16} />
             Reset
           </Link>
         )}
@@ -81,10 +90,16 @@ export default async function Berita({ searchParams }) {
                   <img src={b.gambar_sampul} alt={b.judul} />
                 </div>
               )}
-              <span className="card-meta">{formatTanggal(b.tanggal_terbit)}</span>
+              <span className="card-meta">
+                <IconCalendar size={14} />
+                {formatTanggal(b.tanggal_terbit)}
+              </span>
               <h3>{b.judul}</h3>
               <p>{b.ringkasan}</p>
-              <span className="card-link-hint">Baca selengkapnya →</span>
+              <span className="card-link-hint">
+                Baca selengkapnya
+                <IconArrowRight size={15} />
+              </span>
             </Link>
           ))}
         </div>
@@ -97,7 +112,7 @@ export default async function Berita({ searchParams }) {
               : "Belum ada berita yang diterbitkan saat ini."}
           </p>
           {q && (
-            <Link href="/berita" className="btn btn-outline">
+            <Link href="/berita" className="btn btn-secondary">
               Tampilkan Semua Berita
             </Link>
           )}
@@ -109,13 +124,19 @@ export default async function Berita({ searchParams }) {
           {data.previous ? (
             <Link
               href={buatHrefBerita(currentPage - 1, q)}
-              className="btn btn-outline btn-sm"
+              className="btn btn-secondary btn-sm"
             >
-              ← Sebelumnya
+              <IconArrowLeft size={15} />
+              Sebelumnya
             </Link>
           ) : (
-            <span className="btn btn-outline btn-sm" aria-disabled="true" style={{ opacity: 0.45 }}>
-              ← Sebelumnya
+            <span
+              className="btn btn-secondary btn-sm"
+              aria-disabled="true"
+              style={{ opacity: 0.45 }}
+            >
+              <IconArrowLeft size={15} />
+              Sebelumnya
             </span>
           )}
 
@@ -126,13 +147,19 @@ export default async function Berita({ searchParams }) {
           {data.next ? (
             <Link
               href={buatHrefBerita(currentPage + 1, q)}
-              className="btn btn-outline btn-sm"
+              className="btn btn-secondary btn-sm"
             >
-              Berikutnya →
+              Berikutnya
+              <IconArrowRight size={15} />
             </Link>
           ) : (
-            <span className="btn btn-outline btn-sm" aria-disabled="true" style={{ opacity: 0.45 }}>
-              Berikutnya →
+            <span
+              className="btn btn-secondary btn-sm"
+              aria-disabled="true"
+              style={{ opacity: 0.45 }}
+            >
+              Berikutnya
+              <IconArrowRight size={15} />
             </span>
           )}
         </nav>

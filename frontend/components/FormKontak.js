@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { IconAlertCircle, IconCheckCircle } from "@/components/Icons";
 import { API_URL, IS_MOCK } from "@/lib/api";
 
 const INITIAL = { nama: "", email: "", subjek: "", pesan: "" };
@@ -124,19 +125,24 @@ export default function FormKontak() {
 
       {IS_MOCK && (
         <div className="alert alert-info">
-          Mode data contoh aktif: validasi formulir dan konfirmasi sukses disimulasikan di browser.
+          <IconAlertCircle size={18} />
+          <span>
+            Mode data contoh aktif: validasi formulir dan konfirmasi sukses disimulasikan di browser.
+          </span>
         </div>
       )}
 
       {sukses && (
         <div className="alert alert-success" role="status">
-          {sukses}
+          <IconCheckCircle size={18} />
+          <span>{sukses}</span>
         </div>
       )}
 
       {generalError && (
         <div className="alert alert-error" role="alert">
-          {generalError}
+          <IconAlertCircle size={18} />
+          <span>{generalError}</span>
         </div>
       )}
 

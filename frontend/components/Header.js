@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { IconMenu, IconX } from "./Icons";
 
 const MENU = [
   ["/", "Beranda"],
@@ -25,16 +26,12 @@ export default function Header({ nama }) {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link
-          href="/"
-          className="brand"
-          onClick={() => setTerbuka(false)}
-        >
+        <Link href="/" className="brand" onClick={() => setTerbuka(false)}>
           <img
             src="/logo.svg"
             alt="Logo Muhammadiyah"
-            width={40}
-            height={40}
+            width={44}
+            height={44}
             className="brand-logo"
           />
           <span className="brand-text">
@@ -51,9 +48,7 @@ export default function Header({ nama }) {
           aria-label={terbuka ? "Tutup menu navigasi" : "Buka menu navigasi"}
           onClick={() => setTerbuka((v) => !v)}
         >
-          <span className="nav-toggle-bar" />
-          <span className="nav-toggle-bar" />
-          <span className="nav-toggle-bar" />
+          {terbuka ? <IconX size={20} /> : <IconMenu size={20} />}
         </button>
 
         <nav

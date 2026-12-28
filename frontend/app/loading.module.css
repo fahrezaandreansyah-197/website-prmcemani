@@ -1,0 +1,114 @@
+/* Menutupi seluruh layar. Warna mengikuti variabel di globals.css */
+.layar {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.12), transparent 45%),
+    linear-gradient(135deg, var(--hijau-gelap, #074d29), var(--hijau, #0b6b3a));
+  border-bottom: 6px solid var(--emas, #c89b3c);
+  /* muncul sedikit terlambat agar tidak berkedip saat memuat cepat */
+  animation: muncul 0.2s 0.25s both;
+}
+
+/* Kartu logo, dengan gelombang lembut di sekelilingnya */
+.lencana {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  animation: napas 2s ease-in-out infinite;
+}
+
+.lencana::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--emas, #c89b3c);
+  border-radius: inherit;
+  animation: gelombang 2s ease-out infinite;
+}
+
+.nama {
+  margin: 28px 0 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.teks {
+  margin: 2px 0 22px;
+  opacity: 0.8;
+}
+
+.bingkai {
+  width: min(320px, 76vw);
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Bar ini perkiraan, bukan persentase asli */
+.isi {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--emas, #c89b3c);
+  animation: terisi 60s ease-out forwards;
+}
+
+/* Kilau yang berjalan di atas bar */
+.isi::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  animation: kilau 1.4s linear infinite;
+}
+
+@keyframes muncul {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes napas {
+  50% { transform: scale(1.05); }
+}
+
+@keyframes gelombang {
+  from { opacity: 0.8; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.45); }
+}
+
+@keyframes kilau {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes terisi {
+  0% { width: 4%; }
+  5% { width: 30%; }
+  20% { width: 55%; }
+  50% { width: 75%; }
+  100% { width: 94%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lencana,
+  .lencana::after,
+  .isi::after { animation: none; }
+  .lencana::after { display: none; }
+  .isi { animation: none; width: 60%; }
+}

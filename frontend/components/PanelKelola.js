@@ -3,6 +3,18 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import {
+  IconAlertCircle,
+  IconCheckCircle,
+  IconInbox,
+  IconLayoutDashboard,
+  IconLogOut,
+  IconNewspaper,
+  IconPencil,
+  IconPlus,
+  IconTrash,
+  IconUpload,
+} from "@/components/Icons";
+import {
   IS_MOCK,
   dariDatetimeLocal,
   formatTanggalWaktu,
@@ -452,12 +464,16 @@ export default function PanelKelola() {
   if (ditolak) {
     return (
       <div className="state-box" role="alert">
+        <div className="state-icon">
+          <IconAlertCircle size={24} />
+        </div>
         <h1>Akses Ditolak</h1>
         <p>
           Akun Anda tidak memiliki izin staf (<code>is_staff</code>) untuk
           mengelola konten website.
         </p>
         <button type="button" className="btn btn-primary" onClick={handleKeluar}>
+          <IconLogOut size={16} />
           Keluar &amp; Ganti Akun
         </button>
       </div>
@@ -470,7 +486,10 @@ export default function PanelKelola() {
     <>
       <header className="kelola-header">
         <div>
-          <span className="eyebrow eyebrow-light">Dashboard Pengurus</span>
+          <span className="eyebrow">
+            <IconLayoutDashboard size={14} />
+            Dashboard Pengurus
+          </span>
           <h1>Kelola Konten</h1>
         </div>
         <div className="kelola-user">
@@ -479,9 +498,10 @@ export default function PanelKelola() {
           </span>
           <button
             type="button"
-            className="btn btn-outline btn-sm"
+            className="btn btn-secondary btn-sm"
             onClick={handleKeluar}
           >
+            <IconLogOut size={15} />
             Keluar
           </button>
         </div>
@@ -489,28 +509,35 @@ export default function PanelKelola() {
 
       {IS_MOCK && (
         <div className="alert alert-info">
-          <strong>Mode Data Contoh:</strong> Perubahan berita dan status pesan
-          hanya tersimpan sementara di memori browser hingga backend dihubungkan.
+          <IconAlertCircle size={18} />
+          <span>
+            <strong>Mode Data Contoh:</strong> Perubahan berita dan status pesan
+            hanya tersimpan sementara di memori browser hingga backend dihubungkan.
+          </span>
         </div>
       )}
 
       {pesanSukses && (
         <div className="alert alert-success" role="status">
-          {pesanSukses}
+          <IconCheckCircle size={18} />
+          <span>{pesanSukses}</span>
         </div>
       )}
 
       {errorUtama && (
         <div className="alert alert-error" role="alert">
-          {errorUtama}{" "}
-          <button
-            type="button"
-            className="btn btn-outline btn-sm"
-            style={{ marginLeft: 8 }}
-            onClick={muatData}
-          >
-            Muat ulang
-          </button>
+          <IconAlertCircle size={18} />
+          <span>
+            {errorUtama}{" "}
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              style={{ marginLeft: 8 }}
+              onClick={muatData}
+            >
+              Muat ulang
+            </button>
+          </span>
         </div>
       )}
 
@@ -522,6 +549,7 @@ export default function PanelKelola() {
           className={`tab-btn${tab === "berita" ? " is-active" : ""}`}
           onClick={() => setTab("berita")}
         >
+          <IconNewspaper size={16} />
           Kelola Berita ({beritaList.length})
         </button>
         <button
@@ -534,6 +562,7 @@ export default function PanelKelola() {
             setModeForm(false);
           }}
         >
+          <IconInbox size={16} />
           Pesan Masuk
           {jumlahBelumDibaca > 0 && (
             <span className="tab-count">{jumlahBelumDibaca}</span>
@@ -553,7 +582,8 @@ export default function PanelKelola() {
 
             {formBanner && (
               <div className="alert alert-error" role="alert">
-                {formBanner}
+                <IconAlertCircle size={18} />
+                <span>{formBanner}</span>
               </div>
             )}
 
@@ -639,6 +669,7 @@ export default function PanelKelola() {
                   onChange={handlePilihGambar}
                 />
                 <p className="field-hint">
+                  <IconUpload size={14} />
                   {form.id
                     ? "Kosongkan jika tidak ingin mengganti gambar sampul saat ini."
                     : "Opsional. Format gambar umum (JPG, PNG, WebP), maksimal 4 MB."}
@@ -705,7 +736,8 @@ export default function PanelKelola() {
                 className="btn btn-primary"
                 onClick={bukaTambah}
               >
-                + Tambah Berita
+                <IconPlus size={16} />
+                Tambah Berita
               </button>
             </div>
 
@@ -743,9 +775,10 @@ export default function PanelKelola() {
                           <div className="table-actions">
                             <button
                               type="button"
-                              className="btn btn-outline btn-sm"
+                              className="btn btn-secondary btn-sm"
                               onClick={() => bukaEdit(b)}
                             >
+                              <IconPencil size={14} />
                               Ubah
                             </button>
                             <button
@@ -754,6 +787,7 @@ export default function PanelKelola() {
                               disabled={sedangHapusId === b.id}
                               onClick={() => handleHapusBerita(b)}
                             >
+                              <IconTrash size={14} />
                               {sedangHapusId === b.id ? "Menghapus..." : "Hapus"}
                             </button>
                           </div>
@@ -799,6 +833,7 @@ export default function PanelKelola() {
                       disabled={sedangTandaiId === p.id}
                       onClick={() => handleTandaiDibaca(p)}
                     >
+                      <IconCheckCircle size={14} />
                       {sedangTandaiId === p.id
                         ? "Memperbarui..."
                         : "Tandai Sudah Dibaca"}
