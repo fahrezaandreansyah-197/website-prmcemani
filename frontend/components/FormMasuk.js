@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { IconAlertCircle, IconLock } from "@/components/Icons";
 import { IS_MOCK } from "@/lib/api";
 import { isAuthenticated, login } from "@/lib/auth";
 
@@ -40,8 +41,11 @@ export default function FormMasuk() {
 
   return (
     <section className="form-card">
-      <span className="eyebrow eyebrow-light">Akses Pengurus</span>
-      <h1 style={{ margin: "0 0 8px", color: "var(--hijau-gelap)" }}>
+      <span className="eyebrow">
+        <IconLock size={14} />
+        Akses Pengurus
+      </span>
+      <h1 style={{ margin: "0 0 8px", color: "var(--heading)" }}>
         Masuk Pengurus
       </h1>
       <p className="page-subtitle" style={{ marginBottom: 20 }}>
@@ -50,21 +54,26 @@ export default function FormMasuk() {
 
       {alasan === "kedaluwarsa" && (
         <div className="alert alert-warn" role="alert">
-          Sesi Anda telah berakhir. Silakan masuk kembali untuk melanjutkan.
+          <IconAlertCircle size={18} />
+          <span>Sesi Anda telah berakhir. Silakan masuk kembali untuk melanjutkan.</span>
         </div>
       )}
 
       {IS_MOCK && (
         <div className="alert alert-info">
-          <strong>Mode Data Contoh:</strong> Backend belum tersambung. Anda dapat
-          memasukkan nama pengguna dan kata sandi apa saja untuk mencoba panel{" "}
-          <code>/kelola</code>.
+          <IconAlertCircle size={18} />
+          <span>
+            <strong>Mode Data Contoh:</strong> Backend belum tersambung. Anda dapat
+            memasukkan nama pengguna dan kata sandi apa saja untuk mencoba panel{" "}
+            <code>/kelola</code>.
+          </span>
         </div>
       )}
 
       {error && (
         <div className="alert alert-error" role="alert">
-          {error}
+          <IconAlertCircle size={18} />
+          <span>{error}</span>
         </div>
       )}
 
@@ -101,6 +110,7 @@ export default function FormMasuk() {
           style={{ width: "100%" }}
           disabled={mengirim}
         >
+          <IconLock size={16} />
           {mengirim ? "Memverifikasi..." : "Masuk"}
         </button>
       </form>

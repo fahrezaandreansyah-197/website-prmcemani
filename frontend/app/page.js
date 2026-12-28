@@ -1,4 +1,11 @@
 import Link from "next/link";
+import {
+  IconArrowRight,
+  IconBuilding,
+  IconCalendar,
+  IconClock,
+  IconMapPin,
+} from "@/components/Icons";
 import { ambil, formatTanggal, formatTanggalWaktu } from "@/lib/api";
 
 export const metadata = {
@@ -40,22 +47,28 @@ export default async function Beranda() {
       <section className={`hero${profil.gambar_hero ? " has-media" : ""}`}>
         <div>
           {profil.organisasi_induk && (
-            <span className="eyebrow">{profil.organisasi_induk}</span>
+            <span className="eyebrow eyebrow-hero">
+              <IconBuilding size={14} />
+              {profil.organisasi_induk}
+            </span>
           )}
           <h1>{profil.nama}</h1>
           {profil.tagline && <p className="hero-tagline">{profil.tagline}</p>}
           <div className="hero-actions">
-            <Link href="/profil" className="btn btn-accent">
+            <Link href="/profil" className="btn btn-gold">
               Lihat Profil
+              <IconArrowRight size={16} />
             </Link>
-            <Link href="/layanan" className="btn btn-outline-light">
+            <Link href="/layanan" className="btn btn-hero-outline">
               Program &amp; Layanan
             </Link>
           </div>
         </div>
         {profil.gambar_hero && (
           <div className="hero-media">
-            <img src={profil.gambar_hero} alt={profil.nama} />
+            <div className="hero-media-card">
+              <img src={profil.gambar_hero} alt={profil.nama} />
+            </div>
           </div>
         )}
       </section>
@@ -75,7 +88,8 @@ export default async function Beranda() {
         <div className="section-header">
           <h2>Layanan &amp; Program</h2>
           <Link href="/layanan" className="section-more">
-            Lihat semua →
+            Lihat semua
+            <IconArrowRight size={16} />
           </Link>
         </div>
         {layanan.length > 0 ? (
@@ -89,7 +103,10 @@ export default async function Beranda() {
                 )}
                 <h3>{l.nama}</h3>
                 <p>{l.ringkasan}</p>
-                <span className="card-link-hint">Selengkapnya →</span>
+                <span className="card-link-hint">
+                  Selengkapnya
+                  <IconArrowRight size={15} />
+                </span>
               </Link>
             ))}
           </div>
@@ -104,7 +121,8 @@ export default async function Beranda() {
         <div className="section-header">
           <h2>Berita Terbaru</h2>
           <Link href="/berita" className="section-more">
-            Semua berita →
+            Semua berita
+            <IconArrowRight size={16} />
           </Link>
         </div>
         {berita.results.length > 0 ? (
@@ -116,10 +134,16 @@ export default async function Beranda() {
                     <img src={b.gambar_sampul} alt={b.judul} />
                   </div>
                 )}
-                <span className="card-meta">{formatTanggal(b.tanggal_terbit)}</span>
+                <span className="card-meta">
+                  <IconCalendar size={14} />
+                  {formatTanggal(b.tanggal_terbit)}
+                </span>
                 <h3>{b.judul}</h3>
                 <p>{b.ringkasan}</p>
-                <span className="card-link-hint">Baca selengkapnya →</span>
+                <span className="card-link-hint">
+                  Baca selengkapnya
+                  <IconArrowRight size={15} />
+                </span>
               </Link>
             ))}
           </div>
@@ -134,7 +158,8 @@ export default async function Beranda() {
         <div className="section-header">
           <h2>Agenda Mendatang</h2>
           <Link href="/agenda" className="section-more">
-            Semua agenda →
+            Semua agenda
+            <IconArrowRight size={16} />
           </Link>
         </div>
         {agenda.length > 0 ? (
@@ -144,13 +169,21 @@ export default async function Beranda() {
               return (
                 <article className="agenda-item" key={a.id}>
                   <div className="agenda-date-badge" aria-hidden="true">
-                    <span className="agenda-day">{badge.day}</span>
                     <span className="agenda-month">{badge.month}</span>
+                    <span className="agenda-day">{badge.day}</span>
                   </div>
                   <div className="agenda-body">
                     <h3>{a.nama_kegiatan}</h3>
-                    <p className="agenda-meta">{formatTanggalWaktu(a.waktu_mulai)}</p>
-                    <p className="agenda-meta">Lokasi: {a.tempat}</p>
+                    <div className="agenda-meta-row">
+                      <p className="agenda-meta">
+                        <IconClock size={14} />
+                        <span>{formatTanggalWaktu(a.waktu_mulai)}</span>
+                      </p>
+                      <p className="agenda-meta">
+                        <IconMapPin size={14} />
+                        <span>{a.tempat}</span>
+                      </p>
+                    </div>
                     {a.keterangan && <p className="agenda-note">{a.keterangan}</p>}
                   </div>
                 </article>

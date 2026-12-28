@@ -1,3 +1,4 @@
+import { IconClock, IconMapPin } from "@/components/Icons";
 import { ambil, formatTanggalWaktu } from "@/lib/api";
 
 export const metadata = {
@@ -38,13 +39,21 @@ function DaftarAgenda({ items, selesai = false, pesanKosong }) {
             key={a.id}
           >
             <div className="agenda-date-badge" aria-hidden="true">
-              <span className="agenda-day">{badge.day}</span>
               <span className="agenda-month">{badge.month}</span>
+              <span className="agenda-day">{badge.day}</span>
             </div>
             <div className="agenda-body">
               <h3>{a.nama_kegiatan}</h3>
-              <p className="agenda-meta">{formatTanggalWaktu(a.waktu_mulai)}</p>
-              <p className="agenda-meta">Lokasi: {a.tempat}</p>
+              <div className="agenda-meta-row">
+                <p className="agenda-meta">
+                  <IconClock size={14} />
+                  <span>{formatTanggalWaktu(a.waktu_mulai)}</span>
+                </p>
+                <p className="agenda-meta">
+                  <IconMapPin size={14} />
+                  <span>{a.tempat}</span>
+                </p>
+              </div>
               {a.keterangan && <p className="agenda-note">{a.keterangan}</p>}
             </div>
           </article>

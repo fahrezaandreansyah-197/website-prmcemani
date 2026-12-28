@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IconArrowRight, IconCalendar } from "@/components/Icons";
 import { ambil, formatTanggal } from "@/lib/api";
 
 export async function generateMetadata({ params }) {
@@ -6,9 +7,7 @@ export async function generateMetadata({ params }) {
   const berita = await ambil(`/api/berita/${encodeURIComponent(slug)}/`);
   return {
     title: berita.judul,
-    description:
-      berita.ringkasan ||
-      `Baca berita lengkap: ${berita.judul}.`,
+    description: berita.ringkasan || `Baca berita lengkap: ${berita.judul}.`,
   };
 }
 
@@ -46,7 +45,10 @@ export default async function DetailBerita({ params }) {
       </nav>
 
       <article className="detail-article">
-        <span className="card-meta">{formatTanggal(berita.tanggal_terbit)}</span>
+        <span className="card-meta">
+          <IconCalendar size={14} />
+          {formatTanggal(berita.tanggal_terbit)}
+        </span>
         <h1>{berita.judul}</h1>
         {berita.ringkasan && (
           <p className="detail-summary">{berita.ringkasan}</p>
@@ -70,7 +72,8 @@ export default async function DetailBerita({ params }) {
           <div className="section-header">
             <h2>Berita Lainnya</h2>
             <Link href="/berita" className="section-more">
-              Lihat semua →
+              Lihat semua
+              <IconArrowRight size={16} />
             </Link>
           </div>
           <div className="grid">
@@ -82,6 +85,7 @@ export default async function DetailBerita({ params }) {
                   </div>
                 )}
                 <span className="card-meta">
+                  <IconCalendar size={14} />
                   {formatTanggal(item.tanggal_terbit)}
                 </span>
                 <h3>{item.judul}</h3>

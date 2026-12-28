@@ -1,4 +1,11 @@
 import FormKontak from "@/components/FormKontak";
+import {
+  IconBuilding,
+  IconClock,
+  IconMail,
+  IconMapPin,
+  IconPhone,
+} from "@/components/Icons";
 import { ambil } from "@/lib/api";
 
 export const metadata = {
@@ -24,27 +31,52 @@ export default async function Kontak() {
           <h2>Informasi Sekretariat</h2>
           <div className="info-list">
             <div className="info-item">
-              <strong>Organisasi</strong>
-              <p>{profil.nama}</p>
+              <div className="icon-tile">
+                <IconBuilding size={18} />
+              </div>
+              <div>
+                <strong>Organisasi</strong>
+                <p>{profil.nama}</p>
+              </div>
             </div>
             <div className="info-item">
-              <strong>Alamat</strong>
-              <p>{profil.alamat || "Belum tersedia."}</p>
+              <div className="icon-tile">
+                <IconMapPin size={18} />
+              </div>
+              <div>
+                <strong>Alamat</strong>
+                <p>{profil.alamat || "Belum tersedia."}</p>
+              </div>
             </div>
             <div className="info-item">
-              <strong>Jam Layanan</strong>
-              <p>{profil.jam_layanan || "Belum tersedia."}</p>
+              <div className="icon-tile">
+                <IconClock size={18} />
+              </div>
+              <div>
+                <strong>Jam Layanan</strong>
+                <p>{profil.jam_layanan || "Belum tersedia."}</p>
+              </div>
             </div>
             {profil.telepon && (
               <div className="info-item">
-                <strong>Telepon</strong>
-                <p>{profil.telepon}</p>
+                <div className="icon-tile">
+                  <IconPhone size={18} />
+                </div>
+                <div>
+                  <strong>Telepon</strong>
+                  <p>{profil.telepon}</p>
+                </div>
               </div>
             )}
             {profil.email && (
               <div className="info-item">
-                <strong>Email</strong>
-                <p>{profil.email}</p>
+                <div className="icon-tile">
+                  <IconMail size={18} />
+                </div>
+                <div>
+                  <strong>Email</strong>
+                  <p>{profil.email}</p>
+                </div>
               </div>
             )}
           </div>

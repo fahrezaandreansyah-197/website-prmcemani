@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { IS_MOCK, ambil } from "@/lib/api";
@@ -11,27 +12,30 @@ export const metadata = {
     "Website Pimpinan Ranting Muhammadiyah Cemani — Profil, layanan, berita, dan agenda.",
 };
 
-export default async function RootLayout({ children }) {
-  // Kalau API mati, header dan footer tetap tampil.
-  let profil = {
-    nama: "PRM Cemani",
-    nama_singkat: "PRM Cemani",
-    alamat: "",
-    telepon: "",
-    email: "",
-    jam_layanan: "",
-  };
-  let tautan = [];
+// Kalau API mati atau masih bangun, header dan footer tetap tampil.
+const PROFIL_BAWAAN = {
+  nama: "PRM Cemani",
+  nama_singkat: "PRM Cemani",
+  alamat: "",
+  telepon: "",
+  email: "",
+  jam_layanan: "",
+};
 
-  try {
-    [profil, tautan] = await Promise.all([
-      ambil("/api/profil/"),
-      ambil("/api/tautan/"),
-    ]);
-  } catch (e) {
-    console.error("Gagal memuat profil/tautan di layout:", e);
-  }
+async function HeaderData() {
+  const profil = await ambil("/api/profil/").catch(() => PROFIL_BAWAAN);
+  return <Header nama={profil.nama_singkat || profil.nama} />;
+}
 
+async function FooterData() {
+  const [profil, tautan] = await Promise.all([
+    ambil("/api/profil/").catch(() => PROFIL_BAWAAN),
+    ambil("/api/tautan/").catch(() => []),
+  ]);
+  return <Footer profil={profil} tautan={tautan} />;
+}
+
+export default function RootLayout({ children }) {
   return (
     <html lang="id">
       <body>
@@ -46,11 +50,15 @@ export default async function RootLayout({ children }) {
               </div>
             </div>
           )}
-          <Header nama={profil.nama_singkat || profil.nama} />
+          <Suspense fallback={<Header nama={PROFIL_BAWAAN.nama_singkat} />}>
+            <HeaderData />
+          </Suspense>
           <main className="site-main">
             <div className="container">{children}</div>
           </main>
-          <Footer profil={profil} tautan={tautan} />
+          <Suspense fallback={<Footer profil={PROFIL_BAWAAN} tautan={[]} />}>
+            <FooterData />
+          </Suspense>
         </div>
       </body>
     </html>

@@ -1,3 +1,4 @@
+import { IconBuilding } from "@/components/Icons";
 import { ambil } from "@/lib/api";
 
 export const metadata = {
@@ -37,7 +38,8 @@ export default async function Profil() {
   return (
     <>
       <header className="page-header">
-        <span className="eyebrow eyebrow-light">
+        <span className="eyebrow">
+          <IconBuilding size={14} />
           {profil.organisasi_induk || "Profil Organisasi"}
         </span>
         <h1>Profil {profil.nama}</h1>

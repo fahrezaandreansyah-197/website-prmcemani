@@ -6,13 +6,31 @@ export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/$/, ""
 export const IS_MOCK = !API_URL;
 const INTERNAL = (process.env.API_INTERNAL_URL || API_URL).replace(/\/$/, "");
 
+// Server gratis Render "tidur" kalau lama tidak dipakai. Selama ia bangun,
+// permintaan bisa gagal (502/503/504), jadi dicoba lagi sampai sekitar 1 menit.
+async function fetchSabar(url) {
+  const batas = Date.now() + 60_000;
+  while (true) {
+    try {
+      // "signal" membuat Next.js tidak memakai ulang jawaban sebelumnya
+      const signal = AbortSignal.timeout(60_000);
+      const respons = await fetch(url, { cache: "no-store", signal });
+      const belumSiap = [502, 503, 504].includes(respons.status);
+      if (!belumSiap || Date.now() > batas) return respons;
+    } catch (e) {
+      if (Date.now() > batas) throw e;
+    }
+    await new Promise((lanjut) => setTimeout(lanjut, 3000));
+  }
+}
+
 export async function ambil(path) {
   if (!API_URL) {
     const data = ambilMock(path);
     if (!data) notFound();
     return data;
   }
-  const respons = await fetch(`${INTERNAL}${path}`, { cache: "no-store" });
+  const respons = await fetchSabar(`${INTERNAL}${path}`);
   if (respons.status === 404) notFound();
   if (!respons.ok) throw new Error(`API error ${respons.status} untuk ${path}`);
   const teks = await respons.text();
