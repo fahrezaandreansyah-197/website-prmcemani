@@ -23,7 +23,38 @@ PROFIL = {
     "nama_singkat": "PRM Cemani",
     "jenis": "prm",
     "organisasi_induk": "PCM Grogol",
-    "gambar": "",
+    "alamat": "Jl. Kademangan I No. 137, Cemani, Grogol, Sukoharjo 57552",
+    "telepon": "(0271) 721503",
+    "tentang": (
+        "Pimpinan Ranting Muhammadiyah (PRM) Cemani adalah pimpinan Muhammadiyah "
+        "tingkat ranting di Desa Cemani, Kecamatan Grogol, Kabupaten Sukoharjo, "
+        "di bawah Pimpinan Cabang Muhammadiyah (PCM) Grogol.\n\n"
+        "Kegiatan PRM Cemani meliputi pengajian, pendidikan anak usia dini melalui "
+        "KB dan TK Ummahat 'Aisyiyah, pelayanan keanggotaan dan E-KTAM, rekomendasi "
+        "keringanan biaya sekolah, serta santunan dan bakti sosial."
+    ),
+    "sejarah": (
+        "Kepengurusan awal PRM Cemani berlangsung pada tahun 1985–2000, dengan "
+        "H. Ajid Farkhani sebagai ketua, Moh. Kosdi sebagai sekretaris, dan "
+        "Darussalam sebagai bendahara.\n\n"
+        "Pada periode 2001–2006, H. Ahmad Djazim Djuairi menjabat sebagai ketua, "
+        "Moh. Kosdi sebagai sekretaris, serta H. Sambodo dan H. Suratman sebagai "
+        "bendahara.\n\n"
+        "Periode 2007–2014 dipimpin oleh Moh. Kosdi sebagai ketua, dengan "
+        "Arkanuddin sebagai sekretaris dan Muslimin sebagai bendahara.\n\n"
+        "Pada periode 2015–2020, Muryanto menjabat sebagai ketua, Abdul Mutolib, "
+        "S.Ag. sebagai sekretaris, dan Suraji Suryo P., M.M. sebagai bendahara.\n\n"
+        "Saat ini PRM Cemani diketuai oleh H. Jamil Kasiman, S.E., M.Si., dengan "
+        "DR. Suranto, M.Pd. sebagai sekretaris dan H. Mulyono, S.E. sebagai bendahara."
+    ),
+    "visi": "Memajukan Cemani, Mencerahkan Semesta.",
+    "misi": (
+        "Membina warga Muhammadiyah di Cemani.\n"
+        "Menyelenggarakan pengajian dan dakwah.\n"
+        "Memajukan pendidikan anak usia dini.\n"
+        "Menyantuni anak yatim piatu dan membantu warga kurang mampu."
+    ),
+    "gambar": "Muhammadiyah.webp",
 }
 
 PERIODE = "2022–2027"
@@ -68,10 +99,44 @@ PENGURUS = [
     )
 ]
 
-# Belum ada data resmi. Isi kalau sudah ada, jangan dikarang.
-LAYANAN = []
-BERITA = []
-AGENDA = []
+LAYANAN = [
+    {"urutan": 1, "nama": "Pendaftaran Anggota Baru",
+     "ringkasan": "Pendaftaran anggota Muhammadiyah, 'Aisyiyah, dan Pemuda Muhammadiyah."},
+    {"urutan": 2, "nama": "Kartu Anggota (E-KTAM)",
+     "ringkasan": "Pembuatan kartu anggota elektronik Muhammadiyah."},
+    {"urutan": 3, "nama": "Rekomendasi Keringanan Biaya Sekolah",
+     "ringkasan": "Surat rekomendasi keringanan biaya atau dispensasi SPP bagi warga kurang mampu."},
+    {"urutan": 10, "nama": "KB dan TK Ummahat 'Aisyiyah",
+     "ringkasan": "Pendidikan anak usia dini melalui Kelompok Bermain dan Taman Kanak-Kanak."},
+    {"urutan": 11, "nama": "Santunan Yatim Piatu",
+     "ringkasan": "Santunan dan bantuan sosial untuk anak yatim piatu."},
+    {"urutan": 12, "nama": "Pengajian Akbar",
+     "ringkasan": "Pengajian rutin setiap 4 bulan sekali disertai kegiatan sosial."},
+]
+
+BERITA = [
+    {
+        "judul": "Mahasiswa Ikuti Kegiatan Kemuhammadiyahan di PRM Cemani",
+        "tanggal_terbit": "2026-04-27T07:00:00+07:00",
+        "ringkasan": "kegiatan Kemuhammadiyahan di PRM Cemani pada 27 April hingga 20 Juni 2026.",
+        "isi": """kegiatan Kemuhammadiyahan di PRM Cemani pada 27 April hingga 20 Juni 2026.""",
+        "gambar": "Kegiatan.jpeg",
+    },
+]
+AGENDA = [
+    {
+        "nama_kegiatan": "Rapat Koordinasi dan Pengajian Rutin PRM Cemani",
+        "waktu_mulai": "2027-01-12T07:00:00+07:00",
+        "tempat": "Balai Muhammadiyah",
+        "keterangan": "Kegiatan bulanan Majelis Tarjih dan Tabligh yang dilaksanakan setiap Selasa pekan kedua.",
+    },
+    {
+        "nama_kegiatan": "Kegiatan Kemuhammadiyahan di PRM Cemani",
+        "waktu_mulai": "2026-04-27T07:00:00+07:00",
+        "tempat": "Cemani",
+        "keterangan": "kegiatan Kemuhammadiyahan di PRM Cemani.",
+    },
+]
 
 TAUTAN = [
     {"nama": "PP Muhammadiyah", "url": "https://muhammadiyah.or.id", "urutan": 1},
