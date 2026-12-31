@@ -37,7 +37,7 @@ Server API memakai paket gratis yang tidur saat tidak diakses, jadi pembukaan pe
 | Sejarah kepemimpinan dan visi | Keterangan pengurus PRM Cemani | 28 Desember 2026 |
 | Layanan, program, dan jadwal kegiatan | Keterangan pengurus PRM Cemani | 28 Desember 2026 |
 | Misi | Disusun kelompok berdasarkan kegiatan PRM, menunggu persetujuan pengurus | 28 Desember 2026 |
-| Berita dan foto kegiatan 27 April 2026 | ISI_SUMBER_FOTO | 28 Desember 2026 |
+| Berita dan foto kegiatan 27 April 2026 | Ketua PRM Cemani | 28 Desember 2026 |
 | Logo Muhammadiyah | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg), tanpa diubah | 28 Desember 2026 |
 
 Data yang belum didapat, seperti jam layanan dan foto pengurus, dibiarkan kosong atau ditulis "Belum tersedia".
@@ -204,10 +204,6 @@ Contohnya ada di [`backend/.env.example`](backend/.env.example) dan [`frontend/.
 - **Risiko:** jika ada skrip berbahaya yang berhasil disisipkan ke halaman (XSS), skrip itu bisa membaca token.
 - **Pengurangan risiko:** teks dari API selalu di-escape oleh React tanpa `dangerouslySetInnerHTML`, umur token akses singkat, dan tombol Keluar menghapus semua token. Backend juga tetap memeriksa status staf di setiap request kelola.
 - **Saat kedaluwarsa:** jika API membalas 401, frontend memperbarui token akses sekali lalu mengulang request. Jika gagal, token dihapus dan pengguna diarahkan ke `/masuk`.
-
-## Akun demo
-
-Akun demo staf untuk penilaian dikirim terpisah kepada dosen dan tidak disimpan di repositori ini.
 
 ## Atribusi
 
